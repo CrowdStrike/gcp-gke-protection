@@ -38,8 +38,10 @@ protect_existing_clusters() {
 
     URL=https://${LOCATION}-${PROJECT_ID}.cloudfunctions.net/${FUNCTION_NAME}
 
+    local IDENTITY_TOKEN
+    IDENTITY_TOKEN=$(gcloud auth print-identity-token)
     curl -X POST $URL \
-        -H "Authorization: bearer $(gcloud auth print-identity-token)" \
+        -H "Authorization: bearer ${IDENTITY_TOKEN}" \
         -H "Content-Type: application/json" \
         -d '{}'
     return 0
